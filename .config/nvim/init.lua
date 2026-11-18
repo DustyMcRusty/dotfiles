@@ -44,8 +44,9 @@
 	vim.keymap.set('i', '<M-B>', '<C-o>B',        {noremap = true})
 	vim.keymap.set('i', '<M-E>', '<C-o>E<right>', {noremap = true})
 
-	vim.keymap.set('v', '>', '>gv', {noremap = true})
-	vim.keymap.set('v', '<', '<gv', {noremap = true})
+	vim.keymap.set('v', '>', '>gv',         {noremap = true})
+	vim.keymap.set('v', '<', '<gv',         {noremap = true})
+	vim.keymap.set('v', '.', ':norm .<CR>', {noremap = true})
 
 	vim.keymap.set('c', '<M-h>', '<left>',  {noremap = true})
 	vim.keymap.set('c', '<M-j>', '<down>',  {noremap = true})
@@ -141,7 +142,7 @@
 	})
 
 -- Colorscheme
-vim.cmd(":colorscheme retrobox")
+vim.cmd(":colorscheme pablo")
 
 local groups = {'Normal', 'NormalNC', 'NormalFloat', 'SignColumn', 'StatusLine', 'StatusLineNC', 'EndOfBuffer'}
   for _, group in ipairs(groups) do

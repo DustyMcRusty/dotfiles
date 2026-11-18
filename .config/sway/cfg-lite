@@ -1,20 +1,21 @@
-# Pywal, for procedural theming
-exec $HOME/.local/bin/uppy.sh $HOME/pape
-# Called from a script to automatically generate a new colorscheme
-# if wallpaper has changed.
+# Load Xwayland into memory at launch
+xwayland force
+
+# Import pywal colorscheme
+include $HOME/.cache/wal/colors-sway
 
 # Modifier keys (both win/cmd and alt, for more options)
 set $cmd Mod4
 set $alt Mod1
 
 # Program launcher
-set $menu "rofi -show drun"
+set $menu     "rofi -show drun"
 set $menu-alt "rofi -show run"
 
 # Home row direction keys
-set $left h
-set $down j
-set $up k
+set $up    k
+set $down  j
+set $left  h
 set $right l
 
 # Terminal emulator
@@ -26,8 +27,8 @@ set $term alacritty
 # This is commented in Debian, because the Sway wallpaper files are in a separate
 # package `sway-backgrounds`. Installing this package drops a config file to
 # /etc/sway/config.d/
-# output * bg $HOME/pape fill
-output * subpixel rgb
+output * bg $HOME/current-pape fill
+output * subpixel     rgb
 output * scale_filter nearest
 #
 # Example configuration:
@@ -78,7 +79,7 @@ output * scale_filter nearest
 	bindsym button2 kill
 
     # Start launcher
-    bindsym $cmd+d exec $menu
+    bindsym $cmd+d       exec $menu
     bindsym $cmd+Shift+d exec $menu-alt
 
 	# Binding that allows you to click and hold to move/resize windows
@@ -88,7 +89,11 @@ output * scale_filter nearest
     bindsym $cmd+Shift+r reload
 
 	# Lock sway
-	bindsym $alt+$cmd+l exec 'swaylock -i $HOME/pape -Fe --font "Terminess Nerd Font Mono" --font-size 12 --ring-color $foreground'
+	bindsym $alt+$cmd+l exec swaylock
+	# 'swaylock -Feni $(cat $HOME/.cache/wal/wal) \
+	# --font "Terminess Nerd Font Mono" \
+	# --font-size 12 \
+	# --inside-color $background'
 
     # Exit sway
     bindsym $cmd+Shift+e exec swaynag -t warning -m "Are you really going to leave me? :(" -B "I'm out" "swaymsg exit"
@@ -98,26 +103,26 @@ output * scale_filter nearest
 	####################
 	
     # Move your focus around
-    bindsym $cmd+$left focus left
-    bindsym $cmd+$down focus down
-    bindsym $cmd+$up focus up
+    bindsym $cmd+$up    focus up
+    bindsym $cmd+$down  focus down
+    bindsym $cmd+$left  focus left
     bindsym $cmd+$right focus right
     # Or use $cmd+[up|down|left|right]
-    bindsym $cmd+Left focus left
-    bindsym $cmd+Down focus down
-    bindsym $cmd+Up focus up
-    bindsym $cmd+Right focus right
+    bindsym $cmd+Up     focus up
+    bindsym $cmd+Down   focus down
+    bindsym $cmd+Left   focus left
+    bindsym $cmd+Right  focus right
 
     # Move the focused window with the same, but add Shift
-    bindsym $cmd+Shift+$left move left
-    bindsym $cmd+Shift+$down move down
-    bindsym $cmd+Shift+$up move up
+    bindsym $cmd+Shift+$up    move up
+    bindsym $cmd+Shift+$down  move down
+    bindsym $cmd+Shift+$left  move left
     bindsym $cmd+Shift+$right move right
     # Ditto, with arrow keys
-    bindsym $cmd+Shift+Left move left
-    bindsym $cmd+Shift+Down move down
-    bindsym $cmd+Shift+Up move up
-    bindsym $cmd+Shift+Right move right
+    bindsym $cmd+Shift+Up     move up
+    bindsym $cmd+Shift+Down   move down
+    bindsym $cmd+Shift+Left   move left
+    bindsym $cmd+Shift+Right  move right
 
 	######################
 	  # # Workspaces # #
@@ -153,7 +158,7 @@ output * scale_filter nearest
 	
 	# Select split mode direction
     bindsym $cmd+Shift+v splith
-    bindsym $cmd+v splitv
+    bindsym $cmd+v       splitv
 
     # Switch the current container between different layout styles
     bindsym $cmd+s layout stacking
@@ -177,23 +182,23 @@ output * scale_filter nearest
     
 	# Scratchpad
     bindsym $cmd+Shift+c move scratchpad
-	bindsym $cmd+c scratchpad show
+	bindsym $cmd+c       scratchpad show
 
 	#################
   	  # # Modes # #
 	#################
 
 mode "resize" {
-    bindsym $down resize grow height 10px
-    bindsym $left resize shrink width 10px
-    bindsym $right resize grow width 10px
-    bindsym $up resize shrink height 10px
+    bindsym $up    resize shrink height 10px
+    bindsym $down  resize grow   height 10px
+    bindsym $left  resize shrink width  10px
+    bindsym $right resize grow   width  10px
 
 	# Same as above, but for arrows
-    bindsym Down resize grow height 10px
-    bindsym Left resize shrink width 10px
-    bindsym Right resize grow width 10px
-    bindsym Up resize shrink height 10px
+    bindsym Up    resize shrink height 10px
+    bindsym Down  resize grow   height 10px
+    bindsym Left  resize shrink width  10px
+    bindsym Right resize grow   width  10px
 
     # Leave mode
     bindsym Return mode "default"
@@ -201,100 +206,87 @@ mode "resize" {
 }
 bindsym $cmd+r mode "resize"
 
+#
+# TODO: Put custom modes into files of their own for added modularity.
+# 
+
 mode "open" {
-	bindsym t exec $term -e htop; mode "default"
-	bindsym f exec $term -e yazi; mode "default"
-	bindsym Shift+f exec pcmanfm-qt; mode "default"
+	bindsym t       exec $term        -e   htop; mode "default"
+	bindsym Shift+f exec $term        -e   yazi; mode "default"
+	bindsym f       exec pcmanfm-qt;  mode "default"
 
-	bindsym w exec qutebrowser; mode "default"
+	bindsym w       exec qutebrowser; mode "default"
+	bindsym m       exec thunderbird; mode "default"
 
-    bindsym Return mode "default"
-    bindsym Escape mode "default"
+    bindsym Return  mode "default"
+    bindsym Escape  mode "default"
 }
 bindsym $cmd+Tab mode "open"
+
+################################################################################
+## TODO: Implement program shelving
+################################################################################
+
+# Shelf mode: allows you to store (suspend) and retrieve N programs (ten in this
+# case). Especially useful for low-end devices with 4gb of ram or less (my case)
+mode "shelf" {
+	# bindsym 1
+	
+
+    bindsym Return  mode "default"
+    bindsym Escape  mode "default"
+}
 	
 	########################
 	  # # Utility Keys # #
 	########################
 
 # Adjust volume
-bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
-bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
-bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
-bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle #Toggle mic
-bindsym --locked XF86AudioPlay exec playerctl play-pause #Pause/Play
+bindsym --locked XF86AudioRaiseVolume exec pactl     set-sink-volume \@DEFAULT_SINK@   +5%
+bindsym --locked XF86AudioLowerVolume exec pactl     set-sink-volume \@DEFAULT_SINK@   -5%
+bindsym --locked XF86AudioMute        exec pactl     set-sink-mute   \@DEFAULT_SINK@   toggle
+bindsym --locked XF86AudioMicMute     exec pactl     set-source-mute \@DEFAULT_SOURCE@ toggle
+bindsym --locked XF86AudioPlay        exec playerctl play-pause
 
 # Adjust brightness via brightnessctl
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
-bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86MonBrightnessUp   exec brightnessctl set 5%+
 
 # Special key to take a screenshot with grim
 bindsym Print exec grim
 
 	###################
-	  # # Styling # #
+	  # # Theming # #
 	###################
 
+include $HOME/.config/sway/themes/palette-duotone
+
 font "Terminess Nerd Font Mono" 9
-include $HOME/.cache/wal/colors-sway
 
-# class                 border    backgr.   text      indicator child_border
-client.focused          $color10   $color2   $foreground   $color2   $color10
-client.focused_inactive $color5   $color0   $color7   $color3   $color5
-client.focused_tab_title $color9   $color9   $foreground   $color2   $color9
-client.unfocused        $color0   $color0   $color5   $color0   $color3
-client.urgent           $color15  $color15  $color7   $color15  $color15
-client.placeholder      $color3   $color3   $color7   $color3   $color3
-	
-default_border pixel 3
-default_floating_border pixel 3
+default_border            pixel 3
+default_floating_border   pixel 3
+gaps                      inner 5
+hide_edge_borders --i3    smart
+smart_borders             no_gaps
+smart_gaps                on
+title_align               center
 titlebar_border_thickness 3
-title_align center
-for_window [floating] border pixel 3
-gaps inner 6
-smart_gaps on
-smart_borders no_gaps
-
-bar {
-	bindsym button2 kill
-
-	icon_theme "WhiteSur-nord"
-
-	id "bar-lite"
-	separator_symbol " • "
-	position top
-	status_command i3status
-	status_edge_padding 6
-	strip_workspace_numbers yes
-
-	colors {
-		background $color0
-		statusline $color14
-		separator $color6
-		focused_workspace $color11 $color11 $color0
-		inactive_workspace $color1 $color1 $color8
-		urgent_workspace $color0 #dd3322 $color0
-		binding_mode $color14 $color0 $color14
-	}
-}
 
 	##########################
 	  # # Miscellaneous # #
 	##########################
 
-bindsym $alt+$cmd+equal opacity plus 0.05
+bindsym $alt+$cmd+equal opacity plus  0.05
 bindsym $alt+$cmd+minus opacity minus 0.05
-bindsym $alt+$cmd+r opacity 1
-bindsym $alt+$cmd+h opacity 0.05
+bindsym $alt+$cmd+r     opacity 1
+bindsym $alt+$cmd+h     opacity 0.05
 
 input type:keyboard {
-		xkb_layout us,br
+		xkb_layout  us,br
 		xkb_options grp:rctrl_toggle
 		xkb_numlock enabled
 	}
 
 focus_follows_mouse no
 
-
-include window_rules
-include per_machine
+include $HOME/.config/sway/window_rules

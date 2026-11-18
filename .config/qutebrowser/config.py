@@ -309,7 +309,7 @@ c.tabs.favicons.scale = 1.6
 #   - startpage: Load the start page.
 #   - default-page: Load the default page.
 #   - close: Close the window.
-c.tabs.last_close = 'ignore'
+c.tabs.last_close = 'startpage'
 
 # Padding (in pixels) around text for tabs.
 # Type: Padding
@@ -795,11 +795,28 @@ c.logging.level.ram = 'error'
 #   - error
 #   - critical
 c.logging.level.console = 'warning'
+
+# Disable JavaScript by default
 config.load_autoconfig(True)
+
+# Reduce the number of pages kept in the history cache
+c.content.cache.maximum_pages = 0
+
+# Limit the object cache size
+c.content.cache.size = 52428800 # Set to 50MB
+
+c.content.site_specific_quirks.enabled = True
+c.content.geolocation = False
+
+c.qt.chromium.low_end_device_mode = 'auto'
+c.content.javascript.enabled = False
 
 import pywalQute.draw
 
 config.load_autoconfig()
+# Aggressive memory optimizations so that browser can linger in the background
+# for longer while i do stuff
+c.qt.args = ['js-flags=--optimize-for-size --max-old-space-size=64 --max-semi-size=64 --max-heap-size=192 --gc-interval=64']
 
 pywalQute.draw.color(c)
 

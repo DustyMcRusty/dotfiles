@@ -6,24 +6,85 @@
 
 config_version: 2
 settings:
+  auto_save.session:
+    global: false
+  bindings.commands:
+    global:
+      normal:
+        ',d': :config-cycle colors.webpage.darkmode.enabled
+        ',m': :spawn mpv {url}
+        H: tab-prev
+        J: back
+        K: forward
+        L: tab-next
   colors.statusbar.url.success.http.fg:
     global: '#13660c'
   colors.statusbar.url.success.https.fg:
     global: '#13660c'
+  colors.webpage.darkmode.enabled:
+    global: false
   colors.webpage.preferred_color_scheme:
     global: dark
+  content.blocking.adblock.lists:
+    global:
+    - https://easylist.to/easylist/easylist.txt
+    - https://easylist.to/easylist/easyprivacy.txt
+    - https://raw.githubusercontent.com/yokoffing/filterlists/refs/heads/main/click2load.txt
+    - https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/pro.mini.txt
+    - https://raw.githubusercontent.com/yokoffing/filterlists/refs/heads/main/privacy_essentials.txt
+    - https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/LegitimateURLShortener.txt
+    - https://raw.githubusercontent.com/yokoffing/filterlists/refs/heads/main/block_third_party_fonts.txt
+    - https://raw.githubusercontent.com/yokoffing/filterlists/refs/heads/main/annoyance_list.txt
+    - https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/BrowseWebsitesWithoutLoggingIn.txt
+    - https://raw.githubusercontent.com/yokoffing/filterlists/refs/heads/main/youtube_clear_view.txt
+    - https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/adblock/nrd7.txt
+    - https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/spam-tlds-ublock.txt
+    - https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/Dandelion%20Sprout's%20Anti-Malware%20List.txt
+    - https://raw.githubusercontent.com/iam-py-test/my_filters_001/refs/heads/main/antimalware.txt
+  content.blocking.hosts.lists:
+    global:
+    - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+  content.javascript.enabled:
+    '*://*.boards.4chan.org/*': true
+    '*://*.codeberg.org/*': true
+    '*://*.digitalblasphemy.com/*': true
+    '*://*.drive.google.com/*': true
+    '*://*.duckduckgo.com/*': true
+    '*://*.en.wikipedia.org/*': true
+    '*://*.gemini.google.com/*': true
+    '*://*.github.com/*': true
+    '*://*.graphicdesign.stackexchange.com/*': true
+    '*://*.lite.duckduckgo.com/*': true
+    '*://*.nfsu2.live/*': true
+    '*://*.stackoverflow.com/*': true
+    '*://*.store.steampowered.com/*': true
+    '*://*.translate.google.com/*': true
+    '*://*.wallhaven.cc/*': true
+    '*://*.www.google.com/*': true
+    '*://*.www.inaturalist.org/*': true
+    '*://*.www.reddit.com/*': true
+    global: true
+  content.notifications.enabled:
+    https://gemini.google.com: false
   fonts.contextmenu:
     global: Times
   fonts.default_size:
     global: 10pt
   fonts.tooltip:
     global: Times
+  # qt.args:
+  #   global:
+  #   - js-flags=--optimize-for-size --max-old-space-size=64 --max-semi-size=64 --max-heap-size=192 --gc-interval=64
+  qt.chromium.low_end_device_mode:
+    global: auto
   statusbar.padding:
     global:
       bottom: 0
       left: 2
       right: 8
       top: 0
+  statusbar.show:
+    global: in-mode
   tabs.padding:
     global:
       bottom: 0
@@ -32,3 +93,8 @@ settings:
       top: 0
   tabs.position:
     global: top
+  url.searchengines:
+    global:
+      DEFAULT: https://lite.duckduckgo.com/html/?q={}
+      g: https://google.com/search?q={}&udm=14
+      gi: https://images.google.com/search?q={}&udm=2

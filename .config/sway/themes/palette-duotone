@@ -1,0 +1,41 @@
+# duotone palette
+set $colr-1 #ff9800
+set $colr-2 #151515
+
+# text color that goes well with colr-1
+set $text-1 $colr-2
+# text color that goes well with colr-2
+set $text-2 $colr-1
+
+#Class                   Bordr    Backgr.  Text     Indic.   Child_border
+client.focused           $colr-1  $colr-1  $text-1  $text-1	 $colr-1
+client.focused_inactive  $colr-2  $colr-2  $text-2  $text-1  $colr-2
+client.unfocused         $colr-2  $colr-2  $text-2  $text-1  $colr-2
+client.urgent            #ff0000  #ff0000  $color0  #ff0000  #ff0000
+client.placeholder       $colr-1  $colr-1  $text-1  $colr-1  $colr-1
+
+bar {
+	bindsym                 button2 kill
+	height                  20
+	icon_theme              "WhiteSur-nord"
+	id                      "bar-lite"
+	pango_markup            enabled
+	position                top
+	mode					hide
+	separator_symbol        " • "
+	status_command          i3status
+	status_edge_padding     6
+	strip_workspace_numbers yes
+
+	colors {
+		background $colr-1
+		statusline $text-1
+		separator $colr-2
+
+#       Object             Border	   Backgr.   Text
+ 		focused_workspace  $colr-2     $colr-2   $colr-1
+ 		inactive_workspace $colr-1     $colr-1   $text-1
+ 		urgent_workspace   #dd3322     #dd3322   #ffffff
+ 		binding_mode       $colr-1     $colr-1   $text-1
+	}
+}

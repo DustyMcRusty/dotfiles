@@ -2,6 +2,6 @@
 Type=Application
 Name=qutebrowser
 GenericName=Keyboard-centric Web-Browser
-Exec="/home/apolonio/.local/bin/qutebrowser"
+Exec=/home/apolonio/.local/bin/qutebrowser --qt-flag flag-switches-begin  --qt-flag disable-gpu-vsync  --qt-flag enable-threaded-scrolling  --qt-flag num-raster-threads=4  --qt-flag flag-switches-end --qt-flag flag-switches-begin --qt-flag target-embedding-frame-rate=30 --qt-flag flag-switches-end --qt-flag max-tiles-for-interest-area=256
 StartupNotify=true
 StartupWMClass=qutebrowser

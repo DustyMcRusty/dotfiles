@@ -1,0 +1,12 @@
+for_window [floating] border pixel 3
+
+for_window {
+	[app_id="mpv"]  			inhibit_idle fullscreen
+	[floating title="swayimg*"] border pixel 3
+	[window_role="bubble"] 		floating enable, border none
+	[window_role="dialog"] 		floating enable, border none
+	[window_role="pop-up"] 		floating enable, border none
+	[window_type="dialog"] 		floating enable, border none
+}
+
+for_window [app_id="gimp"] border none

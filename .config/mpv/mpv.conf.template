@@ -1,0 +1,10 @@
+hwdec=v4l2m2m-copy
+profile=fast
+gpu-api=opengl
+# gpu-context=drm
+swapchain-depth=8
+sws-fast=yes
+# vf=fps=30
+vo=gpu
+ytdl-format="bestvideo[height<=720]+bestaudio/best"
+framedrop=vo

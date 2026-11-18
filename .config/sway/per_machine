@@ -1,2 +1,0 @@
-bindsym $cmd+f2 gaps left 263
-bindsym $cmd+f3 gaps left 0
