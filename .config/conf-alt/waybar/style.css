@@ -1,0 +1,54 @@
+* {
+    font-family: "Sans", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background-color: #1a1a1a;
+    color: #f4d6cd;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #c8ada6;
+    border-radius: 8px;
+}
+
+#workspaces button.active {
+    background-color: #fab489;
+    color: #2e1e1e;
+    font-weight: bold;
+}
+
+#taskbar button {
+    padding: 0 8px;
+    margin: 3px 2px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #cdd6f4;
+}
+
+#taskbar button.active {
+    background-color: rgba(250, 180, 137, 0.25);
+    border-bottom: 2px solid #fab489;
+}
+
+#clock, #pulseaudio, #network, #battery, #tray {
+    padding: 0 10px;
+}
+
+#custom-rofi {
+	margin: 8px 0 8px 1em;
+	padding: 0 8px;
+	background-color: rgba(255, 128, 32, 0.05);
+	border-bottom: 2px solid rgba(255, 128, 32, 0.5);
+	border-radius: 4px;
+}
+
+#custom-rofi:hover {
+	background-color: rgba(255, 128, 32, 0.3);
+	border-bottom: 2px solid rgba(255, 128, 32, 1);
+}

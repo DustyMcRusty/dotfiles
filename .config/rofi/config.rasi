@@ -1,0 +1,20 @@
+@theme ".cache/wal/colors-rofi-dark.rasi"
+
+// * {
+// 		font: "Terminess Nerd Font Mono 12";
+// 	}
+//
+// configuration {
+// 		entry {
+// 				max-history: 0;
+// 			}
+// 	}
+
+configuration {
+	terminal: "alacritty";
+	font: "Terminess Nerd Font Mono 12";
+	sidebar-mode: true;
+	modes: "drun,window,ssh";
+	kb-mode-next: "Shift+Right,Alt+n";
+	kb-mode-previous: "Shift+Left,Alt+p";
+}

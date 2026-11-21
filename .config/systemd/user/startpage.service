@@ -1,0 +1,11 @@
+[Unit]
+Description=Local Startpage Server
+After=network.target
+
+[Service]
+WorkingDirectory=%h/startpage/
+ExecStart=/usr/bin/python3 -m http.server 2121
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

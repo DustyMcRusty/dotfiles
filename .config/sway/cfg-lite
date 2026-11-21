@@ -1,7 +1,7 @@
 # Load Xwayland into memory at launch
 xwayland force
 
-# Import pywal colorscheme
+# Import colorscheme
 include $HOME/.cache/wal/colors-sway
 
 # Modifier keys (both win/cmd and alt, for more options)
@@ -194,6 +194,11 @@ mode "resize" {
     bindsym $left  resize shrink width  10px
     bindsym $right resize grow   width  10px
 
+    bindsym Shift+$up    resize shrink height 50px
+    bindsym Shift+$down  resize grow   height 50px
+    bindsym Shift+$left  resize shrink width  50px
+    bindsym Shift+$right resize grow   width  50px
+
 	# Same as above, but for arrows
     bindsym Up    resize shrink height 10px
     bindsym Down  resize grow   height 10px
@@ -263,9 +268,8 @@ include $HOME/.config/sway/themes/palette-duotone
 
 font "Terminess Nerd Font Mono" 9
 
-default_border            pixel 3
+default_border            pixel 1
 default_floating_border   pixel 3
-gaps                      inner 5
 hide_edge_borders --i3    smart
 smart_borders             no_gaps
 smart_gaps                on

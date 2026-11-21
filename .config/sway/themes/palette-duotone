@@ -1,6 +1,6 @@
 # duotone palette
-set $colr-1 #ff9800
-set $colr-2 #151515
+set $colr-1 $color2
+set $colr-2 $color0
 
 # text color that goes well with colr-1
 set $text-1 $colr-2

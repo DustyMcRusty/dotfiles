@@ -816,7 +816,11 @@ import pywalQute.draw
 config.load_autoconfig()
 # Aggressive memory optimizations so that browser can linger in the background
 # for longer while i do stuff
-c.qt.args = ['js-flags=--optimize-for-size --max-old-space-size=64 --max-semi-size=64 --max-heap-size=192 --gc-interval=64']
+# c.qt.args = ['js-flags=--optimize-for-size --max-old-space-size=64 --max-semi-size=64 --max-heap-size=192 --gc-interval=64']
+c.qt.args = ['js-flags=--optimize-for-size --gc-interval=72']
+
+c.content.user_stylesheets = ["~/.config/qutebrowser/commposts-b-gone.css"]
+
 
 pywalQute.draw.color(c)
 

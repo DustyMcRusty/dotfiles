@@ -1,8 +1,0 @@
-gcc-optimize-arm https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html
-arm-dev-comp-optimize https://developer.arm.com/community/arm-community-blogs/b/tools-software-ides-blog/posts/compiler-flags-across-architectures-march-mtune-and-mcpu
-gcc-comp-arm-opt https://gcc.gnu.org/onlinedocs/gcc/AArch64-Options.html
-gentoo-arm-safe-cflags https://wiki.gentoo.org/wiki/Safe_CFLAGS
-gentoo-wiki-gcc-optim https://wiki.gentoo.org/wiki/GCC_optimization
-archwiki-makepkg-help https://wiki.archlinux.org/title/Makepkg
-cmake-optim-flags https://cmake.org/cmake/help/latest/variable/CMAKE_LANG_FLAGS.html
-ccmake-manpage https://cmake.org/cmake/help/latest/manual/ccmake.1.html

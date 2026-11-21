@@ -1,0 +1,122 @@
+@import url("wal-colors.css");
+
+*{
+	font-family: "ChicagoFLF", "Helvetica 24", sans-serif;
+	font-smooth: never;
+}
+
+body, html{
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	/* background-image: url('resources/images/sp-bgtile2.PNG'); */
+	background-color: var(--color2);
+	/* background-repeat: repeat; */
+}
+
+a {
+	text-decoration: none;
+	color: var(--color8);
+}
+
+main {
+	margin: 12dvh 20dvw;
+	padding-bottom: 4em;
+	color: var(--background);
+	/* border: 5px ridge black; */
+	background-color: var(--foreground);
+	box-shadow: 1em 1em rgba(0, 0, 0, .5);
+}
+
+section {
+	/* padding: 2em; */
+	/* padding-top: 0; */
+	justify-content: space-evenly;
+	text-align: center;
+	gap: 2em;
+}
+
+.section-header {
+	text-align: center;
+	line-height: 0.4;
+	padding-top: 1em;
+}
+
+.link-list {
+	min-width: 16rem;
+	max-width: 42%;
+	padding: 1em;
+	text-align: left;
+	margin: 1em;
+	border: 4px ridge black;
+	display: inline-block;
+}
+
+.link-list h1 {
+	text-align: center;
+	text-wrap: wrap;
+}
+
+.game-container{
+	text-align: center;
+}
+
+/* .link-list ul { */
+/* 	margin-left: 3.5em; */
+/* } */
+
+.header {
+	padding: 1em 6dvw;
+	border-bottom: 2px dotted #000;
+	justify-content: flex-start;
+	min-height: 120px;
+	height: 10dvh;
+	display: flex;
+	gap: 2em;
+}
+.header-text {
+	align-self: flex-end;
+	margin-bottom: -1em;
+}
+
+.header-text h1{
+	line-height: 0.4;
+}
+
+.header-logo {
+	height: 100%;
+	margin-left: -2em;
+}
+
+@media (max-width: 700px) {
+	main {
+		margin: 12dvh 0;
+	}
+
+	section {
+		/* justify-content: center; */
+		justify-content: space-evenly;
+	}
+
+	.header-logo {
+		margin-left: -2em;
+	}
+
+	.link-list {
+		max-width: 40%;
+		padding: 0.5em;
+	}
+}
+
+@media (min-width: 700px) and (max-width: 1024px) {
+	main {
+		margin: 12dvh 10dvw;
+	}
+
+	section {
+		justify-content: space-evenly;
+	}
+}

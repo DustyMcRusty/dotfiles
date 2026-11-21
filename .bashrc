@@ -14,7 +14,6 @@ export EDITOR=nvim
 export HISTIGNORE='*sudo -S*'
 export PATH=$PATH:$HOME/.cargo/bin/:$HOME/go/bin/:$HOME/.local/share/applications/:$HOME/.local/bin/:$HOME/.local/share/bob/nvim-bin/
 export QT_QPA_PLATFORMTHEME=qt5ct
-export WAYFIRE_CONFIG_FILE=$HOME/.config/wayfire/wayfire.ini
 export PAN_MESA_DEBUG=gl3
 
 # Support colors in less (shamelessly stolen from ysap)

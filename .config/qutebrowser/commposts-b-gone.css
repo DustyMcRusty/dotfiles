@@ -1,0 +1,6 @@
+/* Hide Community posts appearing in the Home/Subscriptions feed */
+ytm-backstage-post-thread-renderer,
+ytm-backstage-post-renderer,
+ytm-rich-section-renderer:has(ytm-backstage-post-thread-renderer) {
+    display: none !important;
+}

@@ -1,0 +1,7 @@
+configuration {
+	font: "Ubuntu 12";
+	sidebar-mode: true;
+	// modes: "drun,window,ssh";
+	modi: "drun";
+	show-icons: true;
+}

@@ -13,10 +13,13 @@ settings:
       normal:
         ',d': :config-cycle colors.webpage.darkmode.enabled
         ',m': :spawn mpv {url}
+        <Ctrl+h>: home -t
         H: tab-prev
         J: back
         K: forward
         L: tab-next
+        SB: bookmark-list -t
+        SH: history -t
   colors.statusbar.url.success.http.fg:
     global: '#13660c'
   colors.statusbar.url.success.https.fg:
@@ -37,13 +40,18 @@ settings:
     - https://raw.githubusercontent.com/yokoffing/filterlists/refs/heads/main/annoyance_list.txt
     - https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/BrowseWebsitesWithoutLoggingIn.txt
     - https://raw.githubusercontent.com/yokoffing/filterlists/refs/heads/main/youtube_clear_view.txt
-    - https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/adblock/nrd7.txt
     - https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/spam-tlds-ublock.txt
     - https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/Dandelion%20Sprout's%20Anti-Malware%20List.txt
     - https://raw.githubusercontent.com/iam-py-test/my_filters_001/refs/heads/main/antimalware.txt
+    - file:///home/apolonio/.config/qutebrowser/custom-filter.txt
+  content.blocking.enabled:
+    global: true
   content.blocking.hosts.lists:
     global:
     - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+  content.headers.user_agent:
+    https://*.youtube.com/*: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36
+      (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36
   content.javascript.enabled:
     '*://*.boards.4chan.org/*': true
     '*://*.codeberg.org/*': true
@@ -66,15 +74,15 @@ settings:
     global: true
   content.notifications.enabled:
     https://gemini.google.com: false
+    https://www.youtube.com: false
+  content.xss_auditing:
+    global: false
   fonts.contextmenu:
     global: Times
   fonts.default_size:
     global: 10pt
   fonts.tooltip:
     global: Times
-  # qt.args:
-  #   global:
-  #   - js-flags=--optimize-for-size --max-old-space-size=64 --max-semi-size=64 --max-heap-size=192 --gc-interval=64
   qt.chromium.low_end_device_mode:
     global: auto
   statusbar.padding:
@@ -83,8 +91,19 @@ settings:
       left: 2
       right: 8
       top: 0
+  statusbar.position:
+    global: bottom
   statusbar.show:
     global: in-mode
+  statusbar.widgets:
+    global:
+    - keypress
+    - search_match
+    - url
+    - scroll
+    - history
+    - tabs
+    - progress
   tabs.padding:
     global:
       bottom: 0
@@ -92,9 +111,11 @@ settings:
       right: 5
       top: 0
   tabs.position:
-    global: top
+    global: bottom
   url.searchengines:
     global:
       DEFAULT: https://lite.duckduckgo.com/html/?q={}
       g: https://google.com/search?q={}&udm=14
       gi: https://images.google.com/search?q={}&udm=2
+  url.start_pages:
+    global: http://localhost:2121/
