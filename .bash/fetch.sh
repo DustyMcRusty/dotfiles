@@ -1,8 +1,8 @@
 FETCH_PROG=fastfetch
 
 RET_LOGO="amiga"
-MOD_LOGO="blackmesa"
-DEF_LOGO="raspbian"
+MOD_LOGO="vanilla2"
+DEF_LOGO="armbian2"
 
 RET_ARGS="-s Title:OS:CPU:Memory:Disk:Colors \
 		-l $RET_LOGO"
@@ -10,12 +10,7 @@ RET_ARGS="-s Title:OS:CPU:Memory:Disk:Colors \
 MOD_ARGS="-l $MOD_LOGO \
 		--logo-color-1 yellow"
 
-DEF_ARGS="--logo-padding-bottom 0 \
-		--logo-padding-left 7 \
-		--logo-padding-right 7 \
-		--logo-type auto \
-		-c examples/20.jsonc \
-		-l $DEF_LOGO" 
+DEF_ARGS="-l $DEF_LOGO --logo-color-1 yellow" 
 
 case $TERM in
 	*xterm*)

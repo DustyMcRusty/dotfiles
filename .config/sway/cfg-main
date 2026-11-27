@@ -9,8 +9,10 @@ set $cmd Mod4
 set $alt Mod1
 
 # Program launcher
-set $menu     "rofi -show drun"
-set $menu-alt "rofi -show run"
+set $menu      "rofi -show drun"
+set $menu-sh   "rofi -show run"
+set $menu-file "rofi -show filebrowser"
+set $menu-win  "rofi -show window"
 
 # Home row direction keys
 set $up    k
@@ -19,7 +21,7 @@ set $left  h
 set $right l
 
 # Terminal emulator
-set $term alacritty
+set $term foot
 
 ### Output configuration
 #
@@ -80,7 +82,9 @@ output * scale_filter nearest
 
     # Start launcher
     bindsym $cmd+d       exec $menu
-    bindsym $cmd+Shift+d exec $menu-alt
+    bindsym $cmd+Shift+d exec $menu-sh
+    bindsym $cmd+Shift+w exec $menu-win
+    bindsym $cmd+Shift+f exec $menu-file
 
 	# Binding that allows you to click and hold to move/resize windows
     floating_modifier $cmd normal

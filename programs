@@ -12,6 +12,7 @@ distribution-repo =>
 	fzf
 	htop
 	imv
+	glow
 	lazygit
 	mupdf
 	openbox

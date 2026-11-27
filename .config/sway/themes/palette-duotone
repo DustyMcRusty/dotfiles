@@ -1,5 +1,5 @@
 # duotone palette
-set $colr-1 $color2
+set $colr-1 $color1
 set $colr-2 $color0
 
 # text color that goes well with colr-1

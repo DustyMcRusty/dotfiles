@@ -1,20 +1,289 @@
 @theme ".cache/wal/colors-rofi-dark.rasi"
 
-// * {
-// 		font: "Terminess Nerd Font Mono 12";
-// 	}
-//
-// configuration {
-// 		entry {
-// 				max-history: 0;
-// 			}
-// 	}
+// Kudos to Adi1090x for about 95% of the config
+
+* {
+	color1: @selected-active-background;
+	color2: @background;
+}
 
 configuration {
 	terminal: "alacritty";
 	font: "Terminess Nerd Font Mono 12";
-	sidebar-mode: true;
-	modes: "drun,window,ssh";
-	kb-mode-next: "Shift+Right,Alt+n";
-	kb-mode-previous: "Shift+Left,Alt+p";
+	modi:                       "drun,run,filebrowser,recursivebrowser,window";
+    show-icons:                 true;
+    display-drun:               " Apps";
+    display-run:                " Shell";
+    display-filebrowser:        " Files";
+    display-recursivebrowser:   " Fuzzy Files";
+    display-window:             " Windows";
+	drun-display-format:        "{name}";
+	window-format:              "{w}| {c} | {t}";
+
+	kb-mode-next: "Alt+l";
+	kb-mode-previous: "Alt+h";
+	kb-row-up: "Up,Alt+k";
+	kb-row-down: "Down,Alt+j";
+}
+
+window {
+    /* properties for window widget */
+    // transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    width:                       800px;
+    x-offset:                    0px;
+    y-offset:                    0px;
+
+    /* properties for all widgets */
+    enabled:                     true;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      0px solid;
+    border-radius:               0px;
+    border-color:                @color1;
+    cursor:                      "default";
+    background-color:            @color2;
+}
+
+/*****----- Main Box -----*****/
+mainbox {
+    enabled:                     true;
+    spacing:                     0px;
+    margin:                      0px;
+    padding:                     20px;
+    border:                      0px solid;
+    border-radius:               0px 0px 0px 0px;
+    border-color:                @color1;
+    background-color:            transparent;
+    children:                    [ "inputbar", "message", "mode-switcher", "listview" ];
+}
+
+/*****----- Inputbar -----*****/
+inputbar {
+    enabled:                     true;
+    spacing:                     10px;
+    margin:                      0px 0px 10px 0px;
+    padding:                     5px 10px;
+    border:                      0px solid;
+    border-radius:               0px;
+    border-color:                @color1;
+    background-color:            @color2;
+    text-color:                  @color1;
+    children:                    [ "textbox-prompt-colon", "entry" ];
+}
+
+prompt {
+    enabled:                     true;
+    background-color:            inherit;
+    text-color:                  inherit;
+}
+textbox-prompt-colon {
+    enabled:                     true;
+    padding:                     5px 0px;
+    expand:                      false;
+    str:                         "";
+    background-color:            inherit;
+    text-color:                  inherit;
+}
+entry {
+    enabled:                     true;
+    padding:                     5px 0px;
+    background-color:            inherit;
+    text-color:                  inherit;
+    cursor:                      text;
+    placeholder:                 "Search...";
+    placeholder-color:           inherit;
+}
+num-filtered-rows {
+    enabled:                     true;
+    expand:                      false;
+    background-color:            inherit;
+    text-color:                  inherit;
+}
+textbox-num-sep {
+    enabled:                     true;
+    expand:                      false;
+    str:                         "/";
+    background-color:            inherit;
+    text-color:                  inherit;
+}
+num-rows {
+    enabled:                     true;
+    expand:                      false;
+    background-color:            inherit;
+    text-color:                  inherit;
+}
+case-indicator {
+    enabled:                     true;
+    background-color:            inherit;
+    text-color:                  inherit;
+}
+
+/*****----- Listview -----*****/
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       8;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                true;
+    fixed-columns:               true;
+    
+    spacing:                     5px;
+    margin:                      0px;
+    padding:                     10px;
+    border:                      0px 2px 2px 2px ;
+    border-radius:               0px;
+    border-color:                @color1;
+    background-color:            transparent;
+    text-color:                  @color1;
+    cursor:                      "default";
+}
+
+/*****----- Elements -----*****/
+element {
+    enabled:                     true;
+    spacing:                     10px;
+    margin:                      0px;
+    padding:                     6px;
+    border:                      0px solid;
+    border-radius:               0px;
+    border-color:                @color1;
+    background-color:            transparent;
+    text-color:                  @color1;
+    cursor:                      pointer;
+}
+
+element normal.normal {
+    background-color:            var(color2);
+    text-color:                  var(color1);
+}
+
+element normal.urgent {
+    background-color:            #ff6600;
+    text-color:                  #000000;
+}
+
+element normal.active {
+    background-color:            @color2;
+    text-color:                  @color1;
+}
+
+element selected.normal {
+    background-color:            @color1;
+    text-color:                  @color2;
+}
+
+element selected.urgent {
+    background-color:            #ffffff;
+    text-color:                  #000000;
+}
+
+element selected.active {
+    background-color:            var(selected-active-background);
+    text-color:                  var(selected-active-foreground);
+}
+
+element alternate.normal {
+    background-color:            @color2;
+    text-color:                  @color1;
+}
+
+element alternate.urgent {
+    background-color:            @color1;
+    text-color:                  @color2;
+}
+
+element alternate.active {
+    background-color:            @color1;
+    text-color:                  @color2;
+}
+
+element-icon {
+    background-color:            transparent;
+    text-color:                  inherit;
+    size:                        24px;
+    cursor:                      inherit;
+}
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    highlight:                   inherit;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}
+
+/*****----- Mode Switcher -----*****/
+mode-switcher{
+    enabled:                     true;
+    expand:                      false;
+    spacing:                     0px;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      0px solid;
+    border-radius:               0px;
+    border-color:                @color1;
+    background-color:            transparent;
+    text-color:                  @color1;
+}
+
+mode{
+		background-color: @active-foreground;
+	}
+
+button {
+    padding:                     10px;
+    border:                      0px 0px 2px 0px ;
+    border-radius:               0px;
+    border-color:                @color1;
+    background-color:            @background-color;
+    text-color:                  inherit;
+    cursor:                      pointer;
+}
+button selected {
+    border:                      2px 2px 0px 2px ;
+    border-radius:               0px;
+    border-color:                @color1;
+    background-color:            var(color2);
+    text-color:                  var(color1);
+}
+
+/*****----- Message -----*****/
+message {
+    enabled:                     true;
+    margin:                      0px 0px 10px 0px;
+    padding:                     0px;
+    border:                      0px solid;
+    border-radius:               0px 0px 0px 0px;
+    border-color:                @color1;
+    background-color:            transparent;
+    text-color:                  @color1;
+}
+textbox {
+    padding:                     10px;
+    border:                      0px solid;
+    border-radius:               0px;
+    border-color:                @color1;
+    background-color:            @color2;
+    text-color:                  @color1;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+    highlight:                   none;
+    placeholder-color:           @color1;
+    blink:                       true;
+    markup:                      true;
+}
+error-message {
+    padding:                     10px;
+    border:                      2px solid;
+    border-radius:               0px;
+    border-color:                @color1;
+    background-color:            @color2;
+    text-color:                  @color1;
 }

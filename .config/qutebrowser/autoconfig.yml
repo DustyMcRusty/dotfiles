@@ -13,7 +13,8 @@ settings:
       normal:
         ',d': :config-cycle colors.webpage.darkmode.enabled
         ',m': :spawn mpv {url}
-        <Ctrl+h>: home -t
+        <Ctrl+Shift+h>: open -t http://localhost:2121
+        <Ctrl+h>: home
         H: tab-prev
         J: back
         K: forward
@@ -77,12 +78,17 @@ settings:
     https://www.youtube.com: false
   content.xss_auditing:
     global: false
+  downloads.position:
+    global: bottom
   fonts.contextmenu:
     global: Times
   fonts.default_size:
     global: 10pt
   fonts.tooltip:
     global: Times
+  qt.args:
+    global:
+    - js-flags=--optimize-for-size --gc-interval=32
   qt.chromium.low_end_device_mode:
     global: auto
   statusbar.padding:
@@ -117,5 +123,6 @@ settings:
       DEFAULT: https://lite.duckduckgo.com/html/?q={}
       g: https://google.com/search?q={}&udm=14
       gi: https://images.google.com/search?q={}&udm=2
+      gt: https://translate.google.com/?sl=auto&tl=en&text={}&op=translate
   url.start_pages:
     global: http://localhost:2121/

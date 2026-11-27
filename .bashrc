@@ -12,9 +12,10 @@ y() {
 # Exports
 export EDITOR=nvim
 export HISTIGNORE='*sudo -S*'
+# export PAN_MESA_DEBUG=gl3
 export PATH=$PATH:$HOME/.cargo/bin/:$HOME/go/bin/:$HOME/.local/share/applications/:$HOME/.local/bin/:$HOME/.local/share/bob/nvim-bin/
+export QT_QPA_EGLFS_INTEGRATION=eglfs_kms
 export QT_QPA_PLATFORMTHEME=qt5ct
-export PAN_MESA_DEBUG=gl3
 
 # Support colors in less (shamelessly stolen from ysap)
 export LESS_TERMCAP_mb=$'\e[1;31m'
@@ -33,11 +34,13 @@ export LESS_TERMCAP_ZW=$'\e[75m'
 
 # Get current resolution
 resolution_test=$(fbset -s | grep 'mode ' | awk '{ print $2 }' | tr -d '"')
+setterm -blank 0
 export MON_RES=$resolution_test
 
 # per-machine stuff
 source $HOME/.bash/machine_rc.sh
 source $HOME/.bash_aliases
+source $HOME/.qtrc
 
 clear
 $HOME/.bash/fetch.sh
